@@ -46,36 +46,39 @@ class Monitor():
         
     def compare_processes(self, x, y):
 
+        insights = []
+        
         app1 = self.find_process_by_name(x) 
         app2 = self.find_process_by_name(y)
-        print(f"{x}: {app1:.1f} MB")
-        print(f"{y}: {app2:.1f} MB")
+        insights.extend([f"{x}: {app1:.1f} MB", f"{y}: {app2:.1f} MB"])
+
         if app1 > app2:
             try:
                 percentage = ((app1 - app2) / app2) * 100
             except(ZeroDivisionError):
-                print("An app doesn't exist")
+                insights.append("An app doesn't exist")
                 return
-            print(f"{x} is using {percentage:.1f}% more RAM than {y} by {app1 - app2:.1f} MBS")
+            insights.append(f"{x} is using {percentage:.1f}% more RAM than {y} by {app1 - app2:.1f} MBS")
 
         elif app1 < app2:
             try:
                 percentage = ((app2 - app1) / app2) * 100
             except(ZeroDivisionError):
-                        print("An app doesn't exist")
-                        return
-            print(f"{x} is using {percentage:.1f}% less RAM than {y} by {app2 - app1:.1f} MBS")
+                insights.append("An app doesn't exist")
+                return
+            insights.append(f"{x} is using {percentage:.1f}% less RAM than {y} by {app2 - app1:.1f} MBS")
 
         else:
-            print(f"{x} and {y} are using the same amount of RAM")
+            insights.append(f"{x} and {y} are using the same amount of RAM")
         app1 = self.find_cpu_usage(x)
         app2 = self.find_cpu_usage(y)
         if app1 == 0 and app2 == 0:
-            print(f"{x} and {y} both have low CPU usage (>1), they may be inactive")
+            insights.append(f"{x} and {y} both have low CPU usage (>1), they may be inactive")
         elif app1 == 0:
-            print(f"{x} is using {app1}% of CPU Usage, this app may be inactive")
+            insights.append(f"{x} is using {app1}% of CPU Usage, this app may be inactive")
         elif app2 == 0:
-            print(f"{y} is using {app2}% of CPU Usage, this app may be inactive")
+            insights.append(f"{y} is using {app2}% of CPU Usage, this app may be inactive")
+        return insights
 
     def get_processes(self):
         processes = []
